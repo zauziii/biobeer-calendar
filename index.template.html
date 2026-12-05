@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b2b61">
+  <meta name="description" content="Subscribe to BioBeer events in Helsinki, Turku, Oulu, Tampere or all cities.">
+  <title>BioBeer Calendar</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="calendar.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="wordmark" href="./">BioBeer<span> Calendar</span></a>
+      <a class="society-link" href="https://bioinf.fi/pages/events.html">Society events <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <h1 id="page-title">BioBeer on your calendar</h1>
+        <p>Follow local bioinformatics meetups in Finland. Pick a city to get its dates and updates in your calendar.</p>
+      </div>
+      <figure class="hero-image">
+        <img src="biobeer.png" width="1800" height="1000" alt="BioBeer by the Finnish Society for Bioinformatics. Meet. Connect. Talk Bioinformatics and beyond.">
+      </figure>
+      <div class="subscribe">
+        <div class="select-field" id="city-field" hidden>
+          <label for="city">Choose a calendar</label>
+          <select id="city">
+            {{CITY_OPTIONS}}
+          </select>
+        </div>
+        <div class="buttons">
+          <a class="button primary" id="apple-subscribe" href="{{WEBCAL_URL}}">Subscribe on iPhone</a>
+          <a class="button secondary" href="#google-calendar">Google Calendar setup</a>
+        </div>
+        <label for="feed-url">Calendar URL</label>
+        <div class="url-field">
+          <input id="feed-url" type="url" value="{{FEED_URL}}" readonly spellcheck="false">
+          <button id="copy-link" type="button" hidden>Copy</button>
+        </div>
+        <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
+        <noscript>
+          <p>Copy a calendar link for the city you want:</p>
+          <ul class="city-links">
+            {{CITY_LINKS}}
+          </ul>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="schedule" aria-labelledby="schedule-title">
+      <div class="section-heading">
+        <h2 id="schedule-title">Upcoming BioBeer dates</h2>
+        <p>Finland local time</p>
+      </div>
+      <div id="events">
+        {{EVENTS}}
+      </div>
+      <p class="empty" id="empty-events"{{EMPTY_HIDDEN}}>No upcoming BioBeer dates have been announced.</p>
+    </section>
+
+    <section class="instructions" aria-labelledby="setup-title">
+      <h2 id="setup-title">Subscribe on your phone</h2>
+      <div class="setup-grid">
+        <article class="setup-card">
+          <h3>Apple Calendar</h3>
+          <p>Tap <strong>Subscribe on iPhone</strong>. You can also paste the link in Calendar under <strong>Calendars → Add Calendar → Add Subscription Calendar</strong>.</p>
+          <p>In the Calendars list, open the subscription’s info and turn on <strong>Event Alerts</strong>.</p>
+        </article>
+        <article class="setup-card" id="google-calendar">
+          <h3>Google Calendar</h3>
+          <p>On a computer, open <a href="https://calendar.google.com/">Google Calendar</a>. Next to <strong>Other calendars</strong>, select <strong>Add other calendars → From URL</strong> and paste the link.</p>
+          <p>Use the same Google account in the Calendar app on your phone.</p>
+        </article>
+      </div>
+      <p class="alert-note">Confirmed events include reminders 24 hours and 2 hours before the start. Your calendar app and settings determine when it refreshes and whether it shows alerts.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell"><a href="https://bioinf.fi/">The Finnish Society for Bioinformatics <span aria-hidden="true">↗</span></a></div>
+  </footer>
+</body>
+</html>
