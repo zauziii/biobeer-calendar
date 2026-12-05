@@ -2,13 +2,13 @@
 
 BioBeer meetups on one GitHub Pages site, with calendars for Helsinki, Turku, Oulu and Tampere and a combined feed for all cities.
 
+[Open the BioBeer subscription page](https://zauziii.github.io/biobeer-calendar/)
+
 ## Edit the schedule
 
 Open [events.md](events.md) and click the pencil icon. A new row is a new event. For a date, time or venue change, edit the existing row and keep its **ID**. For cancellations, leave the row in place and set **Status** to `cancelled`. For a move between cities, cancel the original row and add a new row for the new city. Keep previous rows so subscriptions can keep their event history.
 
 Commit to `main`. The **Publish BioBeer calendars** workflow builds the website and all five feeds together. If the build finds an invalid row, it reports the line in the Actions log and the previously published site stays online. Git history supplies the revision number for each event so an edit keeps the same calendar UID and updates only the event that changed.
-
-日常维护只需要编辑 [events.md](events.md) 底部的表格。新增活动加一行，改期时保留同一个 ID，取消时把状态改为 `cancelled`。日期和时间按芬兰当地时间填写，保存到 `main` 后自动发布。
 
 ## GitHub Pages setup
 
